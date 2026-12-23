@@ -34,7 +34,7 @@ void rvv_matmul_mul_nopack_float(
                 auto *ptr_b = b + i * N + k;
                 vfloat32m1_t vec_a = __riscv_vle32_v_f32m1(ptr_a, vl);
                 vfloat32m1_t vec_b = __riscv_vle32_v_f32m1(ptr_b, vl);
-                vec_s = __riscv_vfmacc_vv_f32m1(vec_s, vec_a, vec_b, vl);
+                vec_s = __riscv_vfmacc_vv_f32m1_tu(vec_s, vec_a, vec_b, vl);
             }
             float sum = __riscv_vfmv_f_s_f32m1_f32(__riscv_vfredosum_vs_f32m1_f32m1(vec_s, vec_zero, vlmax));
             c[j * N + i] = sum;
@@ -111,7 +111,7 @@ void rvv_matmul_floatbitmanipu_packed2_float_uint8(
                 unsigned_vec_a = __riscv_vadd_vv_u32m8(unsigned_vec_a, expanded_conj_b, maxvl);
                 vec_a = __riscv_vreinterpret_v_u32m8_f32m8(unsigned_vec_a);
 
-                vec_s = __riscv_vfadd_vv_f32m8(vec_s, vec_a, maxvl);
+                vec_s = __riscv_vfadd_vv_f32m8_tu(vec_s, vec_s, vec_a, maxvl);
             }
             float sum = __riscv_vfmv_f_s_f32m1_f32(__riscv_vfredosum_vs_f32m8_f32m1(vec_s, vec_zero, vlmax));
             c[j * N + i] = sum;
